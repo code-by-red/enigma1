@@ -64,7 +64,7 @@
             </div>
             <p class="text-sm text-zinc-300 mb-3">Decodifique a seguinte mensagem binária para descobrir a senha de liberação (digite sem acentos e em letras minúsculas):</p>
             <div class="bg-black/60 border border-emerald-900/40 p-4 rounded-lg text-emerald-400 text-xs md:text-sm font-mono break-all leading-relaxed mb-4">
-                01010000 01100001 01110010 01100001 01100010 01100101 01101110 01110011 00100000 01110000 01101111 01110010 00100000 01110110 01100101 01101110 01100011 01100101 01110010 00100000 01101111 00100000 01110000 01110010 01101001 01101101 01100101 01101001 01110010 01101111 00101100 00100000 01100110 01101111 01101001 00100000 01100010 01100101 01101111 00100000 01100110 01100001 01100001 01100011 01101001 01101100
+                01010000 01100001 01110010 01100001 01100010 01100101 01101110 01110011 00100000 01110000 01101111 01110010 00100000 01110110 01100101 01101110 01100011 01100101 01110010 00100000 01101111 00100000 01110000 01110010 01101001 01101101 01100101 01101001 01110010 01101111 00101100 00100000 01100110 01101111 01101001 00100000 01100010 01100101 01101101 00100000 01100110 01100001 01100001 01100011 01101001 01101100
             </div>
             <div class="flex flex-col sm:flex-row gap-3">
                 <input type="text" id="input-1" placeholder="Digite a mensagem decodificada..." class="flex-grow bg-zinc-900 border border-emerald-900/50 rounded-lg px-4 py-2.5 text-sm text-emerald-300 focus:outline-none focus:border-emerald-500">
@@ -79,7 +79,7 @@
                 <h3 class="text-base font-bold text-zinc-400">#02 - O Deslocamento Secreto (Cifra de César)</h3>
                 <span id="status-2" class="text-xs px-2.5 py-1 rounded-md bg-zinc-900 text-zinc-500 border border-zinc-800">Bloqueado</span>
             </div>
-            <p class="text-sm text-zinc-400 mb-3">As letras abaixo foram deslocadas em exatas <strong class="text-emerald-400">-3 posições</strong> no alfabeto (A virou D, B virou E, etc.). Qual era a palavra original?</p>
+            <p class="text-sm text-zinc-400 mb-3">As letras abaixo foram criptografadas usando a Cifra de César (recue <strong class="text-emerald-400">-3 posições</strong> em cada letra, onde S virou P, H virou E, etc.). Qual era a palavra original?</p>
             <div class="bg-black/60 border border-zinc-900 p-4 rounded-lg text-zinc-300 text-sm md:text-base font-mono tracking-widest overflow-x-auto mb-4">
                 shuirfwr
             </div>
@@ -138,7 +138,7 @@
             </div>
             <p class="text-sm text-zinc-400 mb-3">Uma chave visual foi camuflada em formato de matriz de pontos. Inspecione o código HTML desta seção para encontrar o texto secreto que fecha o Site 1.</p>
             <!-- Pista escondida no HTML -->
-            <!-- CHAVE_SECRETA_SITE_1: "taemo" -->
+            <!-- CHAVE_SECRETA_SITE_1: "ta.emo" -->
             <div class="bg-black/60 border border-zinc-900 p-6 rounded-lg text-center mb-4 font-mono text-xs text-zinc-600 select-none">
                 ██▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀█<br>
                 █░░██░░██░░██░░██░░██░░██░░██░░██░░█<br>
@@ -181,7 +181,7 @@
             2: "perfeito",
             3: "vermelho",
             4: "matrix",
-            5: "nostalgia2016"
+            5: "ta.emo"
         };
 
         // Animação leve das luzes no Desafio 3
@@ -200,7 +200,13 @@
                 .normalize('NFD').replace(/[\u0300-\u036f]/g, ""); // Remove acentos para facilitar
             const msgEl = document.getElementById(`msg-${id}`);
             
-            if (inputVal === answers[id]) {
+            // Para o desafio 5, permitimos match exato incluindo o ponto
+            let checkVal = inputVal;
+            if (id === 5) {
+                checkVal = document.getElementById(`input-${id}`).value.trim().toLowerCase();
+            }
+
+            if (checkVal === answers[id]) {
                 // Sucesso
                 msgEl.innerText = ">> Código correto! Acesso concedido para o próximo nível.";
                 msgEl.className = "text-xs mt-2 text-emerald-400 font-semibold";
